@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRATA Onboarding SOP</title>
+  <style>
+    :root {
+      --navy: #1a2744;
+      --green: #0d5c3d;
+      --green-light: #e8f5ef;
+      --gray-100: #f5f5f5;
+      --gray-200: #eaeaea;
+      --gray-600: #555;
+      --gray-800: #333;
+      --white: #fff;
+      --warn-bg: #fef9e7;
+      --warn-border: #c9a227;
+      --warn-text: #7d5a00;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --max-width: 760px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--gray-800);
+      background: var(--gray-100);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.25rem;
+      padding-bottom: 3rem;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, #2a3f5f 100%);
+      color: var(--white);
+      padding: 2rem 1.25rem;
+      margin: -1.25rem -1.25rem 2rem -1.25rem;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem 0;
+      font-size: clamp(1.35rem, 4vw, 1.75rem);
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      background: var(--white);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    nav h2 {
+      margin: 0 0 0.75rem 0;
+      font-size: 1rem;
+      color: var(--gray-600);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    nav ol {
+      margin: 0;
+      padding: 0 0 0 1.15rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    @media (min-width: 480px) {
+      nav ol {
+        font-size: 0.88rem;
+        gap: 0.4rem 1rem;
+      }
+    }
+
+    @media (min-width: 640px) {
+      nav ol {
+        font-size: 0.95rem;
+        gap: 0.4rem 1.25rem;
+      }
+    }
+
+    nav li {
+      margin: 0;
+      min-width: 0;
+    }
+
+    nav li a {
+      display: inline;
+      word-break: break-word;
+    }
+
+    nav a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    nav .nav-tag {
+      font-size: 0.72em;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .step-body a {
+      color: var(--green);
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .step-body a:hover { text-decoration: underline; }
+
+    .callout {
+      padding: 0.875rem 1rem;
+      margin: 0 0 1rem 0;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-800);
+      background: #f0f5fa;
+      border-color: #c8dae8;
+    }
+
+    .callout strong { color: var(--navy); }
+
+    .warning {
+      padding: 0.875rem 1rem;
+      margin: 1rem 0 0 0;
+      border-radius: 8px;
+      border-left: 4px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.92rem;
+    }
+
+    .step {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      scroll-margin-top: 1rem;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: var(--green-light);
+      border-left: 4px solid var(--green);
+    }
+
+    .step-num {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .step-body { padding: 1.25rem; }
+
+    .step-body p {
+      margin: 0 0 0.75rem 0;
+      color: var(--gray-800);
+    }
+
+    .step-body p:last-child { margin-bottom: 0; }
+
+    .step-body ol {
+      margin: 0 0 1rem 1.2rem;
+      padding: 0;
+    }
+
+    .step-body li { margin-bottom: 0.4rem; }
+
+    .asset-list-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 2rem;
+      list-style: none;
+      margin: 0.5rem 0 0 0;
+      padding: 0;
+    }
+
+    .asset-list-two-col li {
+      margin: 0;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .asset-list-two-col li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--gray-800);
+    }
+
+    /* Keep 2 columns on mobile — use tighter spacing so pairs fit */
+    @media (max-width: 520px) {
+      .asset-list-two-col {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.3rem 0.75rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    .step-img-wrap {
+      margin: 1rem 0 0 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+    }
+
+    .step-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    .back-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.25rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(13, 92, 61, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .back-top:hover { opacity: 1; }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>STRATA</h1>
+      <p>Client onboarding SOP - step-by-step guide</p>
+    </header>
+
+    <nav>
+      <h2>Quick navigation</h2>
+      <ol>
+        <li><a href="#step1">Open the Vaultline dashboard</a></li>
+        <li><a href="#step2">Register your account</a></li>
+        <li><a href="#step3">Check your email for verification</a></li>
+        <li><a href="#step4">Activate your account from email</a></li>
+        <li><a href="#step5">Open Configurator → Accounts</a></li>
+        <li><a href="#step6">Start adding a trading account</a></li>
+        <li><a href="#step7">Enter MT4 or MT5 credentials</a></li>
+        <li><a href="#step8">Confirm account is added</a></li>
+        <li><a href="#step9">Open Trade Copiers</a></li>
+        <li><a href="#step10">Create a copier</a></li>
+        <li><a href="#step11">Configure copier settings</a></li>
+        <li><a href="#step12">Open copier settings</a></li>
+        <li><a href="#step13">Enable copier mode</a></li>
+        <li><a href="#step14">Disable Symbols tab <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step15">Enable .ecn suffix <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step16">Disable .m suffix <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step17">Disable non-forex symbols <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step18">Save symbol settings <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step19">Map Symbols &amp; 12 assets <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step20">Create symbol maps (PRO → ECN) <span class="nav-tag">non-Knight</span></a></li>
+        <li><a href="#step21">Dashboard — accounts connected</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="step" id="step1">
+        <div class="step-header"><span class="step-num">1</span><h2 class="step-title">Open the Vaultline dashboard</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Go to <a href="https://dashboard.vaultline.co" target="_blank" rel="noopener noreferrer">dashboard.vaultline.co</a>.</li>
+            <li>Click <strong>Signup</strong> in the top-right corner.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step1.png" alt="Vaultline dashboard with Signup button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step2">
+        <div class="step-header"><span class="step-num">2</span><h2 class="step-title">Register your account</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Enter <strong>Full Name</strong>, <strong>Email Address</strong>, <strong>Password</strong>, and <strong>Password confirmation</strong>.</li>
+            <li>Click <strong>Sign up</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step2.png" alt="Registration form with Sign up button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step3">
+        <div class="step-header"><span class="step-num">3</span><h2 class="step-title">Check your email for verification</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Open your inbox for the same email used in Step 2.</li>
+            <li>If no email arrives, click <strong>Resend verification email</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step3.png" alt="Verify your email page with resend option" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step4">
+        <div class="step-header"><span class="step-num">4</span><h2 class="step-title">Activate your account from email</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Open the Vaultline verification email.</li>
+            <li>Click <strong>Verify Account</strong>.</li>
+          </ol>
+          <div class="warning"><strong>Mandatory checkpoint:</strong> After Step 4, client must confirm with their account specialist that backend approval and rollover are completed before continuing.</div>
+          <div class="step-img-wrap"><img src="assets/step4.png" alt="Verification email with Verify Account button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step5">
+        <div class="step-header"><span class="step-num">5</span><h2 class="step-title">Open Configurator Accounts</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>In the left menu, open <strong>Configurator</strong>.</li>
+            <li>Click <strong>Accounts</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step5.png" alt="Sidebar showing Configurator Accounts menu" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step6">
+        <div class="step-header"><span class="step-num">6</span><h2 class="step-title">Start adding a trading account</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>On the Accounts page, click <strong>+ Add Account</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step6.png" alt="No accounts page with Add Account button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step7">
+        <div class="step-header"><span class="step-num">7</span><h2 class="step-title">Enter MT4 or MT5 credentials</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Select platform (<strong>MetaTrader 4</strong> or <strong>MetaTrader 5</strong>).</li>
+            <li>Fill in account details (name, account number, password, broker, server).</li>
+            <li>Click <strong>Add Account</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step7.png" alt="Add Account form for MT4 MT5 credentials" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step8">
+        <div class="step-header"><span class="step-num">8</span><h2 class="step-title">Confirm account is added</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Verify the new account appears in the accounts table.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step8.png" alt="Accounts table with newly added account" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step9">
+        <div class="step-header"><span class="step-num">9</span><h2 class="step-title">Open Trade Copiers</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>In the left menu under <strong>Configurator</strong>, click <strong>Trade Copiers</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step9.png" alt="Sidebar highlighting Trade Copiers menu" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step10">
+        <div class="step-header"><span class="step-num">10</span><h2 class="step-title">Create a copier</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>On the Trade Copiers page, click <strong>Create Copier</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step10.png" alt="No copiers page with Create Copier button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step11">
+        <div class="step-header"><span class="step-num">11</span><h2 class="step-title">Configure copier settings</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Set <strong>Copy from</strong> and <strong>Send to</strong>.</li>
+            <li>Set risk settings and options as shown.</li>
+            <li>Tick <strong>I have read the T&amp;C's</strong>, then click <strong>Create Copier</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step11.png" alt="Create New Trade Copier form" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step12">
+        <div class="step-header"><span class="step-num">12</span><h2 class="step-title">Open copier settings</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Find the created copier in the list.</li>
+            <li>Click the <strong>settings/gear</strong> button on that row.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step12.png" alt="Trade Copiers table with settings button highlighted" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step13">
+        <div class="step-header"><span class="step-num">13</span><h2 class="step-title">Enable copier mode</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>In <strong>General</strong>, set <strong>Copier Mode</strong> to <strong>ON</strong>.</li>
+            <li>Click <strong>Update</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step13.png" alt="Copier general tab with ON mode and Update button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <p class="warning"><strong>Routing note:</strong> If client signed up with Knight Markets, skip Steps 14-20 and proceed to Step 21.</p>
+
+      <section class="step" id="step14">
+        <div class="step-header"><span class="step-num">14</span><h2 class="step-title">Non-Knight only: Disable Symbols tab</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Open <strong>Disable Symbols</strong>.</li>
+            <li>For <strong>No suffix</strong>, click <strong>Disable</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step14.png" alt="Disable Symbols tab for no suffix symbols" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step15">
+        <div class="step-header"><span class="step-num">15</span><h2 class="step-title">Non-Knight only: .ecn suffix</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Scroll to the <strong>.ecn suffix</strong> section.</li>
+            <li>Click <strong>Enable</strong> and keep this suffix group <strong>enabled</strong> (Knight Global Markets uses <code>.ecn</code> pairs).</li>
+          </ol>
+          <p>Only <strong>.ecn</strong> should be enabled on this page. Every other suffix section below it must be <strong>disabled</strong> (Steps 16–17).</p>
+          <div class="step-img-wrap"><img src="assets/step15.png" alt="Disable Symbols with ecn suffix controls" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step16">
+        <div class="step-header"><span class="step-num">16</span><h2 class="step-title">Non-Knight only: .m suffix</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Scroll to the <strong>.m suffix</strong> section.</li>
+            <li>Click <strong>Disable</strong> for this group.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step16.png" alt="Disable Symbols with m suffix controls" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step17">
+        <div class="step-header"><span class="step-num">17</span><h2 class="step-title">Non-Knight only: non-forex symbols</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Scroll to <strong>Non forex symbols</strong>.</li>
+            <li>Click <strong>Disable</strong> for this section.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step17.png" alt="Disable Symbols non forex section" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step18">
+        <div class="step-header"><span class="step-num">18</span><h2 class="step-title">Non-Knight only: save symbol settings</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Scroll to the bottom of the symbol list.</li>
+            <li>Click <strong>Update</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step18.png" alt="Bottom of symbols page with Update button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step19">
+        <div class="step-header"><span class="step-num">19</span><h2 class="step-title">Non-Knight only: open Map Symbols</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Click <strong>Map Symbols</strong> in the left panel.</li>
+            <li>Click <strong>+ Add Symbol Map</strong>.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step19.png" alt="Map Symbols tab with Add Symbol Map button" loading="lazy"></div>
+          <p><strong>12 assets</strong> (map each one):</p>
+          <ul class="asset-list-two-col">
+            <li>USDCAD</li>
+            <li>NZDCAD</li>
+            <li>NZDUSD</li>
+            <li>GBPUSD</li>
+            <li>EURGBP</li>
+            <li>EURCAD</li>
+            <li>EURAUD</li>
+            <li>EURUSD</li>
+            <li>AUDUSD</li>
+            <li>AUDNZD</li>
+            <li>AUDCAD</li>
+            <li>XAUUSD</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="step" id="step20">
+        <div class="step-header"><span class="step-num">20</span><h2 class="step-title">Non-Knight only: create symbol map</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Add one map per asset in the Step 19 list. Knight Global Markets uses <strong><code>.ecn</code></strong>. Your other broker (e.g. <strong>OX</strong>) may use <strong><code>.PRO</code></strong> — map <strong>from</strong> that broker symbol (e.g. <code>PAIR.PRO</code>) <strong>to</strong> Knight Global Markets (e.g. <code>PAIR.ecn</code>), using the exact names shown in each dropdown.</li>
+            <li>Select <strong>Map Symbol From</strong> and <strong>Map Symbol To</strong> for the current asset.</li>
+            <li>Click <strong>Create Map</strong>.</li>
+            <li>Click <strong>+ Add Symbol Map</strong> again for the next asset and repeat steps 2–3 until all <strong>12 assets</strong> are mapped.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step20.png" alt="Add Symbol Map modal with Create Map button" loading="lazy"></div>
+        </div>
+      </section>
+
+      <section class="step" id="step21">
+        <div class="step-header"><span class="step-num">21</span><h2 class="step-title">Finish and return to dashboard</h2></div>
+        <div class="step-body">
+          <ol>
+            <li>Confirm your symbol map list is populated correctly.</li>
+            <li>Click <strong>Dashboard</strong> in the left menu to return to the main page.</li>
+            <li>On the Dashboard, you should see <strong>Strata’s account</strong> and <strong>your trading account</strong> connected. Onboarding is complete.</li>
+          </ol>
+          <div class="step-img-wrap"><img src="assets/step21.png" alt="Mapped symbols list with dashboard menu highlighted" loading="lazy"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© STRATA - onboarding SOP</p>
+    </footer>
+  </div>
+
+  <a class="back-top" href="#" title="Back to top">↑</a>
+
+  <script>
+    document.querySelector(".back-top").addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
